@@ -123,9 +123,20 @@ def main():
         .agg(
             mean_mae=("mae", "mean"),
             median_mae=("mae", "median"),
+            q1_mae=("mae", lambda x: x.quantile(0.25)),
+            q3_mae=("mae", lambda x: x.quantile(0.75)),
+            p95_mae=("mae", lambda x: x.quantile(0.95)),
+
             mean_rmse=("rmse", "mean"),
+            median_rmse=("rmse", "median"),
+
             mean_max_error=("max_error", "mean"),
+            median_max_error=("max_error", "median"),
+            q1_max_error=("max_error", lambda x: x.quantile(0.25)),
+            q3_max_error=("max_error", lambda x: x.quantile(0.75)),
+            p95_max_error=("max_error", lambda x: x.quantile(0.95)),
             worst_max_error=("max_error", "max"),
+
             mean_sample_fraction=("sample_fraction", "mean"),
         )
     )
